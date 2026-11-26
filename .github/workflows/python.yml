@@ -5,7 +5,7 @@ on:
   push:
     branches:
       - main
-      - feature/hello-python
+      - feature/testinggit.py
 
   pull_request:
     branches:
