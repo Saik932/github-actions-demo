@@ -1,0 +1,29 @@
+
+name: Python Code Check
+
+on:
+  push:
+    branches:
+      - main
+      - feature/hello-python
+
+  workflow_dispatch:
+
+jobs:
+  check-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python syntax
+        run: python -m compileall hello.py
+
+      - name: Display success message
+        run: echo "Python syntax is valid!"
